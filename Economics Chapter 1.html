@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 1: The Basic Economic Problem | EduCameroon</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #667eea;
+            --primary-dark: #5a67d8;
+            --secondary: #764ba2;
+            --accent: #f6ad55;
+            --success: #48bb78;
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --bg-light: #f7fafc;
+            --white: #ffffff;
+            --shadow: 0 10px 40px rgba(0,0,0,0.1);
+            --shadow-lg: 0 20px 60px rgba(0,0,0,0.15);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background: var(--bg-light);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--white);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-quiz {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .btn-quiz:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(102, 126, 234, 0.1);
+            z-index: 999;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+
+        /* Main Layout */
+        .container {
+            max-width: 1400px;
+            margin: 90px auto 0;
+            display: grid;
+            grid-template-columns: 250px 1fr 250px;
+            gap: 2rem;
+            padding: 2rem;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: sticky;
+            top: 90px;
+            height: fit-content;
+            background: var(--white);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .sidebar h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .toc {
+            list-style: none;
+        }
+
+        .toc li {
+            margin-bottom: 0.5rem;
+        }
+
+        .toc a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            display: block;
+            padding: 0.5rem;
+            border-radius: 5px;
+        }
+
+        .toc a:hover, .toc a.active {
+            color: var(--primary);
+            background: var(--bg-light);
+        }
+
+        /* Chapter Navigation */
+        .chapter-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .chapter-nav a {
+            padding: 0.8rem;
+            background: var(--bg-light);
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .chapter-nav a:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .chapter-nav .disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Main Content */
+        .content {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 3rem;
+            box-shadow: var(--shadow);
+        }
+
+        .chapter-header {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--bg-light);
+        }
+
+        .chapter-meta {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .chapter-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .chapter-title {
+            font-size: 2.5rem;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .chapter-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-light);
+        }
+
+        /* Content Sections */
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .subsection-title {
+            font-size: 1.4rem;
+            color: var(--text-dark);
+            margin: 2rem 0 1rem;
+            padding-left: 10px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .text-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .highlight {
+            background: #fef3c7;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        /* Boxes */
+        .info-box {
+            background: #f7fafc;
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 8px;
+        }
+
+        .example-box {
+            background: #e6fffa;
+            border-left: 4px solid #38b2ac;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 8px;
+        }
+
+        .example-title {
+            font-weight: bold;
+            color: #234e52;
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .key-point {
+            background: #ede9fe;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 8px;
+            border-left: 4px solid #7c3aed;
+        }
+
+        .formula-box {
+            background: #fff5f5;
+            border: 2px dashed #fc8181;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+            border-radius: 8px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #c53030;
+        }
+
+        /* Lists */
+        ul, ol {
+            margin: 1rem 0 1rem 2rem;
+        }
+
+        li {
+            margin-bottom: 0.8rem;
+            line-height: 1.7;
+        }
+
+        /* Practice Section */
+        .practice-section {
+            background: linear-gradient(135deg, #faf5ff 0%, #fef3c7 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+
+        .practice-question {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        /* Next Chapter CTA */
+        .next-chapter {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .next-chapter h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .next-chapter-btn {
+            background: var(--white);
+            color: var(--primary);
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .next-chapter-btn:hover {
+            transform: translateX(5px);
+        }
+
+        /* Right Sidebar - Actions */
+        .actions-sidebar {
+            position: sticky;
+            top: 90px;
+            height: fit-content;
+        }
+
+        .action-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 1rem;
+        }
+
+        .action-card h4 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .action-card button {
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 0.5rem;
+        }
+
+        .btn-primary-action {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+        }
+
+        .btn-secondary-action {
+            background: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        .btn-primary-action:hover, .btn-secondary-action:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar, .actions-sidebar {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 1.5rem;
+            }
+
+            .chapter-title {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            nav, .sidebar, .actions-sidebar, .progress-container {
+                display: none;
+            }
+
+            .content {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">🎓 EduCameroon</a>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="economics.html">Economics</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Chapter 1</span>
+            </div>
+            <div class="action-buttons">
+                <a href="#" class="btn btn-download" onclick="window.print(); return false;">
+                    <i class="fas fa-download"></i> Download PDF
+                </a>
+                <a href="quiz-chapter1.html" class="btn btn-quiz">
+                    <i class="fas fa-clipboard-check"></i> Take Quiz
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Left Sidebar - Table of Contents -->
+        <aside class="sidebar">
+            <h3><i class="fas fa-list"></i> Contents</h3>
+            <ul class="toc">
+                <li><a href="#intro" class="active">Introduction</a></li>
+                <li><a href="#scarcity">Scarcity</a></li>
+                <li><a href="#choice">Choice</a></li>
+                <li><a href="#opportunity-cost">Opportunity Cost</a></li>
+                <li><a href="#examples">Real Examples</a></li>
+                <li><a href="#calculating">Calculating</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#exam-tips">Exam Tips</a></li>
+            </ul>
+
+            <h3 style="margin-top: 2rem;"><i class="fas fa-book"></i> Chapters</h3>
+            <div class="chapter-nav">
+                <a href="#" class="disabled">
+                    <i class="fas fa-chevron-left"></i> Previous
+                </a>
+                <a href="chapter2.html">
+                    Next <i class="fas fa-chevron-right"></i>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <div class="chapter-header">
+                <div class="chapter-meta">
+                    <span><i class="fas fa-book"></i> Economics O-Level</span>
+                    <span><i class="fas fa-clock"></i> 25 min read</span>
+                    <span><i class="fas fa-signal"></i> Beginner</span>
+                </div>
+                <h1 class="chapter-title">Chapter 1: The Basic Economic Problem</h1>
+                <p class="chapter-subtitle">Understanding Scarcity, Choice, and Opportunity Cost</p>
+            </div>
+
+            <!-- Introduction -->
+            <section class="section" id="intro">
+                <h2 class="section-title">Welcome to Economics</h2>
+                
+                <h3 class="subsection-title">What is Economics?</h3>
+                <p class="text-content">
+                    Economics is the study of how people, businesses, and governments make choices about using <span class="highlight">limited resources</span> to satisfy <span class="highlight">unlimited wants</span>.
+                </p>
+
+                <div class="info-box">
+                    <strong>Think about your own life:</strong><br><br>
+                    You want new clothes, a smartphone, data bundles, transport money, lunch money, and savings for university.<br><br>
+                    But you only have 5,000 FCFA pocket money this week.<br><br>
+                    You have to <strong>choose</strong>. That's economics.
+                </div>
+
+                <p class="text-content">
+                    <strong>In this guide, you'll learn:</strong>
+                </p>
+                <ol>
+                    <li>What scarcity really means</li>
+                    <li>Why choice is unavoidable</li>
+                    <li>The hidden cost of every decision you make</li>
+                </ol>
+
+                <div class="key-point">
+                    💡 <strong>Key Insight:</strong> Every economic problem starts with the same fundamental issue - we want more than we can have.
+                </div>
+            </section>
+
+            <!-- Scarcity -->
+            <section class="section" id="scarcity">
+                <h2 class="section-title">The Fundamental Problem: SCARCITY</h2>
+
+                <div class="formula-box">
+                    SCARCITY = Limited Resources + Unlimited Wants
+                </div>
+
+                <h3 class="subsection-title">Limited Resources (What we have)</h3>
+                <ul>
+                    <li><strong>Time</strong> - Only 24 hours in a day</li>
+                    <li><strong>Money</strong> - Your family's income has a limit</li>
+                    <li><strong>Land</strong> - Cameroon's farmland, forests, minerals</li>
+                    <li><strong>Labour</strong> - Workers, skills, energy</li>
+                    <li><strong>Capital</strong> - Machines, factories, tools</li>
+                </ul>
+
+                <h3 class="subsection-title">Unlimited Wants (What we desire)</h3>
+                <ul>
+                    <li>Better housing</li>
+                    <li>More education</li>
+                    <li>Healthcare</li>
+                    <li>Entertainment</li>
+                    <li>Latest technology</li>
+                    <li>Travel</li>
+                    <li>Good food</li>
+                    <li>...the list never ends</li>
+                </ul>
+
+                <div class="key-point">
+                    ⚠️ <strong>The Problem:</strong> We can't have everything we want because resources are LIMITED. Even rich countries like USA face scarcity. Even Bill Gates faces scarcity (he has limited time).
+                </div>
+
+                <div class="example-box">
+                    <div class="example-title">🇨🇲 Cameroon Example:</div>
+                    The government wants to build more schools, construct better roads, improve hospitals, develop agriculture, and support small businesses. But the national budget is limited. <strong>Choices must be made.</strong>
+                </div>
+            </section>
+
+            <!-- Choice -->
+            <section class="section" id="choice">
+                <h2 class="section-title">CHOICE: The Consequence of Scarcity</h2>
+
+                <p class="text-content">
+                    Because of scarcity, we <span class="highlight">MUST choose</span>. Every economic agent makes choices:
+                </p>
+
+                <div class="example-box">
+                    <div class="example-title">👤 Individual Level</div>
+                    A Form 5 student chooses: "Should I spend my 2,000 FCFA on textbooks or on data for the week?"
+                </div>
+
+                <div class="example-box">
+                    <div class="example-title">👨‍👩‍👧‍👦 Family Level</div>
+                    Parents choose: "Should we invest in expanding our farm or pay for extra lessons for the children?"
+                </div>
+
+                <div class="example-box">
+                    <div class="example-title">🏢 Business Level</div>
+                    A restaurant in Douala chooses: "Should we hire more staff or buy new equipment?"
+                </div>
+
+                <div class="example-box">
+                    <div class="example-title">🏛️ Government Level</div>
+                    Cameroon chooses: "Should we invest more in healthcare or in road infrastructure?"
+                </div>
+
+                <div class="key-point">
+                    🎯 <strong>Key Point:</strong> Every economic agent (individuals, firms, government) faces the problem of choice because resources are scarce.
+                </div>
+            </section>
+
+            <!-- Opportunity Cost -->
+            <section class="section" id="opportunity-cost">
+                <h2 class="section-title">OPPORTUNITY COST: The Real Cost of Choice</h2>
+
+                <div class="info-box">
+                    <strong>Definition:</strong><br>
+                    Opportunity cost is the benefit of the next best alternative forgone when making a choice.
+                </div>
+
+                <p class="text-content">
+                    In simple terms: <span class="highlight">What you give up to get something else.</span>
+                </p>
+
+                <div class="key-point">
+                    ⚠️ <strong>Important:</strong> Opportunity cost is NOT money. It's what you could have had instead.
+                </div>
+
+                <div class="example-box">
+                    <div class="example-title">Example 1: Student Decision</div>
+                    Akono has 1,000 FCFA. She can either:
+                    <ul>
+                        <li>Buy lunch (plantains and beans)</li>
+                        <li>OR buy a pen and notebook</li>
+                    </ul>
+                    She chooses lunch.<br><br>
+                    <strong>Opportunity cost = The pen and notebook she didn't buy</strong><br><br>
+                    NOT the 1,000 FCFA (that's just money spent). The opportunity cost is the alternative benefit she gave up.
+                </div>
+            </section>
+
+            <!-- Real Examples -->
+            <section class="section" id="examples">
+                <h2 class="section-title">Real Cameroon Examples</h2>
+
+                <div class="example-box">
+                    <div class="example-title">Example 2: After BEPC</div>
+                    Nkeng passed his BEPC. He must choose:
+                    <ul>
+                        <li><strong>Option A:</strong> Continue to Form 5 (costs 150,000 FCFA/year + 2 years of no income)</li>
+                        <li><strong>Option B:</strong> Learn a trade (mechanic) and start earning 50,000 FCFA/month immediately</li>
+                    </ul>
+                    
+                    If he chooses <strong>Form 5</strong>, his opportunity cost includes:
+                    <ul>
+                        <li>The income he would have earned as a mechanic (50,000 × 24 months = 1,200,000 FCFA over 2 years)</li>
+                        <li>The skills and experience from the trade</li>
+                        <li>Earlier financial independence</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <div class="example-title">Example 3: Farmer's Decision</div>
+                    A farmer in the West Region has 2 hectares of land. He can:
+                    <ul>
+                        <li>Plant cocoa (takes 3 years to mature, high long-term income)</li>
+                        <li>OR plant maize (harvest in 4 months, immediate income)</li>
+                    </ul>
+                    
+                    If he chooses <strong>cocoa</strong>, opportunity cost = the maize harvest and income he would have gotten in those 3 years.
+                </div>
+
+                <div class="example-box">
+                    <div class="example-title">Example 4: Government Budget</div>
+                    The Cameroon government allocates 100 billion FCFA to build:
+                    <ul>
+                        <li>50 new classrooms in rural areas</li>
+                        <li>OR 1 modern hospital in Yaoundé</li>
+                    </ul>
+                    
+                    If they choose <strong>the hospital</strong>, opportunity cost = the 50 classrooms and improved education for rural students.
+                </div>
+            </section>
+
+            <!-- Calculating -->
+            <section class="section" id="calculating">
+                <h2 class="section-title">Calculating Opportunity Cost</h2>
+
+                <div class="formula-box">
+                    Opportunity Cost = What you GIVE UP ÷ What you GET
+                </div>
+
+                <div class="example-box">
+                    <div class="example-title">Practice Question</div>
+                    A tailor can make:
+                    <ul>
+                        <li>4 shirts per day</li>
+                        <li>OR 2 dresses per day</li>
+                    </ul>
+                    
+                    <strong>Question:</strong> What is the opportunity cost of making 1 dress?<br><br>
+                    
+                    <strong>Solution:</strong>
+                    <ul>
+                        <li>To make 2 dresses, she gives up 4 shirts</li>
+                        <li>To make 1 dress, she gives up: 4 ÷ 2 = <span class="highlight">2 shirts</span></li>
+                    </ul>
+                    
+                    <strong>Opportunity cost of 1 dress = 2 shirts</strong>
+                </div>
+            </section>
+
+            <!-- Practice -->
+            <section class="section" id="practice">
+                <h2 class="section-title">Practice Questions</h2>
+
+                <div class="practice-section">
+                    <div class="practice-question">
+                        <strong>Question 1:</strong> What is the basic economic problem? (2 marks)
+                    </div>
+
+                    <div class="practice-question">
+                        <strong>Question 2:</strong> Mary has 500 FCFA. She can buy either a sandwich or a math textbook. She buys the sandwich. What is her opportunity cost? (2 marks)
+                    </div>
+
+                    <div class="practice-question">
+                        <strong>Question 3:</strong> A country can produce either 100 cars or 200 motorcycles with its resources. What is the opportunity cost of producing 1 car? (3 marks)
+                    </div>
+
+                    <div class="practice-question">
+                        <strong>Question 4:</strong> Explain why even wealthy individuals face scarcity. (3 marks)
+                    </div>
+                </div>
+            </section>
+
+            <!-- Exam Tips -->
+            <section class="section" id="exam-tips">
+                <h2 class="section-title">Exam Tips</h2>
+
+                <h3 class="subsection-title">Common Exam Questions</h3>
+                <ol>
+                    <li>"Define opportunity cost" (2 marks)</li>
+                    <li>"Explain why scarcity necessitates choice" (4 marks)</li>
+                    <li>"Calculate the opportunity cost of..." (4 marks)</li>
+                    <li>"Give two examples of opportunity cost faced by the Cameroon government" (4 marks)</li>
+                </ol>
+
+                <div class="info-box" style="background: #fff5f5;">
+                    <strong style="color: #c53030;">❌ DON'T say:</strong> "Opportunity cost is the money spent"<br><br>
+                    <strong style="color: #38a169;">✅ DO say:</strong> "Opportunity cost is the benefit of the next best alternative forgone"
+                </div>
+
+                <div class="info-box" style="background: #fff5f5;">
+                    <strong style="color: #c53030;">❌ DON'T just calculate</strong> without explaining what it means<br><br>
+                    <strong style="color: #38a169;">✅ DO interpret</strong> your answer in the context of the question
+                </div>
+            </section>
+
+            <!-- Next Chapter -->
+            <div class="next-chapter">
+                <h3>📈 Coming Next: Chapter 2</h3>
+                <p>Production Possibility Curve: Your Visual Guide to Economic Choices</p>
+                <a href="chapter2.html" class="next-chapter-btn">
+                    Continue to Chapter 2 <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </main>
+
+        <!-- Right Sidebar - Actions -->
+        <aside class="actions-sidebar">
+            <div class="action-card">
+                <h4><i class="fas fa-question-circle"></i> Need Help?</h4>
+                <button class="btn-primary-action">Ask a Question</button>
+                <button class="btn-secondary-action">View Answers</button>
+            </div>
+
+            <div class="action-card">
+                <h4><i class="fas fa-share-alt"></i> Share</h4>
+                <button class="btn-secondary-action"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+                <button class="btn-secondary-action"><i class="fab fa-facebook"></i> Facebook</button>
+                <button class="btn-secondary-action"><i class="fab fa-twitter"></i> Twitter</button>
+            </div>
+
+            <div class="action-card">
+                <h4><i class="fas fa-bookmark"></i> Progress</h4>
+                <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 1rem;">Mark as complete when done</p>
+                <button class="btn-primary-action">Mark Complete</button>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        // Progress bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.
